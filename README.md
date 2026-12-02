@@ -141,3 +141,5 @@ dotnet build SauceDemo.Automation.sln --no-restore
 ![CI Green](screenshots/ci-green.png)
 ![CI Red](screenshots/ci-red.png)
 -->
+
+<!-- feature update -->
