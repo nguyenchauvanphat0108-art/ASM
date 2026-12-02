@@ -126,18 +126,29 @@ dotnet build SauceDemo.Automation.sln --no-restore
 
 ## 4. Ảnh minh họa kiểm thử & CI/CD
 
-> Đặt các ảnh chụp màn hình minh họa vào thư mục `screenshots/` theo đúng tên tệp gợi ý bên dưới để hiển thị trực tiếp trên GitHub.
-
 | Hạng mục | Mô tả | Đường dẫn ảnh |
 | :--- | :--- | :--- |
 | **Test ổn định 3 lần xanh** | Kết quả chạy `dotnet test` 3 lần liên tiếp đều PASS | `screenshots/test-3-runs-pass.png` |
 | **Báo cáo `.trx` & Log** | Kết quả thực thi song song và báo cáo test | `screenshots/test-report-trx.png` |
 | **GitHub Actions CI Xanh** | Workflow `.github/workflows/tests.yml` chạy thành công | `screenshots/ci-green.png` |
-| **GitHub Actions CI Đỏ** | Minh chứng CI phát hiện lỗi và đính kèm screenshot | `screenshots/ci-red.png` |
-| **Pull Request & Branch** | Lịch sử nhánh tính năng và Pull Request đã merge | `screenshots/pull-request.png` |
+| **GitHub Actions CI Đỏ** | Minh chứng CI phát hiện lỗi trước khi sửa xanh | `screenshots/ci-red.png` |
+| **Pull Request & Merge** | Nhánh tính năng đã được kiểm tra và merge vào `main` | `screenshots/pull-request.png` |
+| **GitHub Profile** | Trang GitHub cá nhân đã ghim dự án | `screenshots/profile.png` |
 
-<!-- Sau khi thêm ảnh vào thư mục screenshots/, bỏ comment các dòng bên dưới để hiển thị trực tiếp:
+### Kiểm thử chạy 3 lần liên tiếp (Pass 100%)
 ![Test 3 Runs Pass](screenshots/test-3-runs-pass.png)
+
+### Báo cáo `.trx` và chạy song song
+![Test Report TRX](screenshots/test-report-trx.png)
+
+### GitHub Actions CI Xanh
 ![CI Green](screenshots/ci-green.png)
+
+### Minh chứng GitHub Actions CI Đỏ (trước khi sửa)
 ![CI Red](screenshots/ci-red.png)
--->
+
+### Pull Request & Merge
+![Pull Request](screenshots/pull-request.png)
+
+### GitHub Profile
+![GitHub Profile](screenshots/profile.png)
