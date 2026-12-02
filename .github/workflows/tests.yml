@@ -1,0 +1,47 @@
+name: SauceDemo Automation Tests
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Setup Google Chrome
+        uses: browser-actions/setup-chrome@v1
+
+      - name: Restore dependencies
+        run: dotnet restore SauceDemo.Automation.sln
+
+      - name: Build project
+        run: dotnet build SauceDemo.Automation.sln --no-restore --configuration Release
+
+      - name: Run Selenium NUnit tests (Headless)
+        env:
+          Headless: 'true'
+          Browser: 'Chrome'
+          WindowSize: '1920,1080'
+        run: dotnet test SauceDemo.Automation.sln --no-build --configuration Release --logger "trx;LogFileName=test_results.trx" --logger "console;verbosity=normal"
+
+      - name: Upload test results and failure screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: |
+            SauceDemo.Automation/TestResults/**/*.trx
+            SauceDemo.Automation/TestResults/Screenshots/**
+          if-no-files-found: warn
+          retention-days: 14
