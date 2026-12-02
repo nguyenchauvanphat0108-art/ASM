@@ -1,27 +1,12 @@
-using OpenQA.Selenium;
-using SauceDemo.Automation.Drivers;
-using SauceDemo.Automation.Pages;
-
 namespace SauceDemo.Automation.Tests;
 
 [TestFixture]
-public class CartAndCheckoutTests
+public class CartAndCheckoutTests : BaseTest
 {
-    private IWebDriver _driver = null!;
-    private LoginPage _loginPage = null!;
-
-    [SetUp]
-    public void SetUp()
-    {
-        _driver = DriverFactory.CreateChromeDriver();
-        _loginPage = new LoginPage(_driver);
-        _loginPage.Open("https://www.saucedemo.com/");
-    }
-
     [Test]
     public void AddProductToCart_ShouldDisplayProductInCart()
     {
-        var inventoryPage = _loginPage.LoginAs("standard_user", "secret_sauce");
+        var inventoryPage = LoginPage.LoginAs("standard_user", "secret_sauce");
         inventoryPage.IsLoaded();
 
         inventoryPage.AddBackpackToCart();
@@ -39,7 +24,7 @@ public class CartAndCheckoutTests
     [Test]
     public void CheckoutFlow_WithValidCustomerInfo_ShouldCompleteOrder()
     {
-        var inventoryPage = _loginPage.LoginAs("standard_user", "secret_sauce");
+        var inventoryPage = LoginPage.LoginAs("standard_user", "secret_sauce");
         inventoryPage.IsLoaded();
 
         inventoryPage.AddBackpackToCart();
@@ -56,12 +41,5 @@ public class CartAndCheckoutTests
             Assert.That(checkoutPage.GetHeaderTitle(), Is.EqualTo("Checkout: Complete!"));
             Assert.That(checkoutPage.GetCompleteHeader(), Is.EqualTo("Thank you for your order!"));
         });
-    }
-
-    [TearDown]
-    public void TearDown()
-    {
-        _driver.Quit();
-        _driver.Dispose();
     }
 }

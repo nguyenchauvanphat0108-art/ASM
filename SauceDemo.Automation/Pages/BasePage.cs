@@ -1,5 +1,6 @@
 using OpenQA.Selenium;
 using OpenQA.Selenium.Support.UI;
+using SauceDemo.Automation.Config;
 
 namespace SauceDemo.Automation.Pages;
 
@@ -11,10 +12,11 @@ public abstract class BasePage
     protected readonly IWebDriver Driver;
     protected readonly WebDriverWait Wait;
 
-    protected BasePage(IWebDriver driver, int timeoutSeconds = 15)
+    protected BasePage(IWebDriver driver, int? timeoutSeconds = null)
     {
         Driver = driver ?? throw new ArgumentNullException(nameof(driver));
-        Wait = new WebDriverWait(driver, TimeSpan.FromSeconds(timeoutSeconds))
+        var effectiveTimeout = timeoutSeconds ?? ConfigReader.Settings.TimeoutSeconds;
+        Wait = new WebDriverWait(driver, TimeSpan.FromSeconds(effectiveTimeout))
         {
             PollingInterval = TimeSpan.FromMilliseconds(200)
         };

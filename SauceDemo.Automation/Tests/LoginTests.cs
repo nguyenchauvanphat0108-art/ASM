@@ -1,63 +1,32 @@
-using OpenQA.Selenium;
-using SauceDemo.Automation.Drivers;
-using SauceDemo.Automation.Pages;
+using SauceDemo.Automation.Data;
 
 namespace SauceDemo.Automation.Tests;
 
 [TestFixture]
-public class LoginTests
+public class LoginTests : BaseTest
 {
-    private IWebDriver _driver = null!;
-    private LoginPage _loginPage = null!;
-
-    [SetUp]
-    public void SetUp()
+    [TestCaseSource(typeof(TestDataReader), nameof(TestDataReader.LoadLoginTestCases))]
+    public void Login_WithDataDrivenCases_ShouldMatchExpectedOutcome(LoginTestCase testCase)
     {
-        _driver = DriverFactory.CreateChromeDriver();
-        _loginPage = new LoginPage(_driver);
-        _loginPage.Open("https://www.saucedemo.com/");
-    }
-
-    [Test]
-    public void Login_WithStandardUser_ShouldNavigateToInventoryPage()
-    {
-        var inventoryPage = _loginPage.LoginAs("standard_user", "secret_sauce");
-
-        Assert.Multiple(() =>
+        if (testCase.ExpectedSuccess)
         {
-            Assert.That(inventoryPage.IsLoaded(), Is.True);
-            Assert.That(inventoryPage.GetHeaderTitle(), Is.EqualTo("Products"));
-        });
-    }
+            var inventoryPage = LoginPage.LoginAs(testCase.Username, testCase.Password);
 
-    [Test]
-    public void Login_WithLockedOutUser_ShouldDisplayErrorMessage()
-    {
-        _loginPage.AttemptLogin("locked_out_user", "secret_sauce");
-
-        Assert.Multiple(() =>
+            Assert.Multiple(() =>
+            {
+                Assert.That(inventoryPage.IsLoaded(), Is.True, $"Expected inventory page to load for {testCase.CaseName}");
+                Assert.That(inventoryPage.GetHeaderTitle(), Is.EqualTo("Products"));
+            });
+        }
+        else
         {
-            Assert.That(_loginPage.IsErrorDisplayed(), Is.True);
-            Assert.That(_loginPage.GetErrorMessage(), Does.Contain("Sorry, this user has been locked out."));
-        });
-    }
+            LoginPage.AttemptLogin(testCase.Username, testCase.Password);
 
-    [Test]
-    public void Login_WithPerformanceGlitchUser_ShouldWaitAndLoadInventoryPage()
-    {
-        var inventoryPage = _loginPage.LoginAs("performance_glitch_user", "secret_sauce");
-
-        Assert.Multiple(() =>
-        {
-            Assert.That(inventoryPage.IsLoaded(), Is.True);
-            Assert.That(inventoryPage.CurrentUrl, Does.Contain("/inventory.html"));
-        });
-    }
-
-    [TearDown]
-    public void TearDown()
-    {
-        _driver.Quit();
-        _driver.Dispose();
+            Assert.Multiple(() =>
+            {
+                Assert.That(LoginPage.IsErrorDisplayed(), Is.True, $"Expected error message for {testCase.CaseName}");
+                Assert.That(LoginPage.GetErrorMessage(), Does.Contain(testCase.ExpectedError));
+            });
+        }
     }
 }
