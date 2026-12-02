@@ -1,4 +1,5 @@
 using SauceDemo.Automation.Data;
+using SauceDemo.Automation.Utils;
 
 namespace SauceDemo.Automation.Tests;
 
@@ -8,6 +9,8 @@ public class LoginTests : BaseTest
     [TestCaseSource(typeof(TestDataReader), nameof(TestDataReader.LoadLoginTestCases))]
     public void Login_WithDataDrivenCases_ShouldMatchExpectedOutcome(LoginTestCase testCase)
     {
+        TestLogger.Step($"Executing case '{testCase.CaseName}' (Category: {testCase.Category}).");
+
         if (testCase.ExpectedSuccess)
         {
             var inventoryPage = LoginPage.LoginAs(testCase.Username, testCase.Password);
