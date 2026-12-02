@@ -9,6 +9,6 @@ public class SmokeTests : BaseTest
     public void OpenSauceDemo_ShouldDisplaySwagLabsTitle()
     {
         TestLogger.Step("Verifying SauceDemo page title equals 'Swag Labs'.");
-        Assert.That(LoginPage.PageTitle, Is.EqualTo("Wrong Title For CI Demo"));
+        Assert.That(LoginPage.PageTitle, Is.EqualTo("Swag Labs"));
     }
 }
