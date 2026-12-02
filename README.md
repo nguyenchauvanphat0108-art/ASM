@@ -1,6 +1,6 @@
 # SauceDemo Test Automation Framework (.NET 8 + Selenium + NUnit)
 
-[![SauceDemo Automation Tests](https://github.com/<YOUR_GITHUB_USERNAME>/<YOUR_REPO_NAME>/actions/workflows/tests.yml/badge.svg)](https://github.com/<YOUR_GITHUB_USERNAME>/<YOUR_REPO_NAME>/actions/workflows/tests.yml)
+[![SauceDemo Automation Tests](https://github.com/nguyenchauvanphat0108-art/ASM/actions/workflows/tests.yml/badge.svg)](https://github.com/nguyenchauvanphat0108-art/ASM/actions/workflows/tests.yml)
 
 Framework kiểm thử tự động (End-to-End UI Automation Framework) cho hệ thống thương mại điện tử mẫu **[SauceDemo](https://www.saucedemo.com/)**, được xây dựng bằng **C# (.NET 8)**, **NUnit 3**, và **Selenium WebDriver 4** theo kiến trúc **Page Object Model (POM)**, hỗ trợ **Data-Driven Testing**, **chạy song song an toàn luồng**, **chụp ảnh tự động khi lỗi**, và tích hợp **CI/CD với GitHub Actions**.
 
@@ -81,8 +81,8 @@ SauceDemo.Automation/
 
 ### Cài đặt dự án
 ```bash
-git clone https://github.com/<YOUR_GITHUB_USERNAME>/<YOUR_REPO_NAME>.git
-cd SauceDemo.Automation
+git clone https://github.com/nguyenchauvanphat0108-art/ASM.git
+cd ASM
 dotnet restore SauceDemo.Automation.sln
 dotnet build SauceDemo.Automation.sln --no-restore
 ```
