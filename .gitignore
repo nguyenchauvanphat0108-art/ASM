@@ -1,0 +1,22 @@
+# .NET build artifacts
+bin/
+obj/
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+
+# Visual Studio / IDE
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.sln.docstates
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs and local temp
+*.log
